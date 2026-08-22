@@ -4,13 +4,12 @@
     "step": {
       "user": {
         "title": "Add Open-Meteo Weather",
-        "description": "Configure the location, model, forecast range, and optional specialist sensor groups.",
         "data": {
           "name": "Name",
           "latitude": "Latitude",
           "longitude": "Longitude",
-          "advanced_groups": "Optional weather sensor groups",
           "model": "Weather model",
+          "advanced_groups": "Optional weather sensor groups",
           "forecast_days": "Daily forecast days",
           "hourly_hours": "Hourly forecast hours",
           "scan_interval": "Update interval (minutes)"
@@ -25,173 +24,12 @@
         "data": {
           "latitude": "Latitude",
           "longitude": "Longitude",
-          "advanced_groups": "Optional weather sensor groups",
           "model": "Weather model",
+          "advanced_groups": "Optional weather sensor groups",
           "forecast_days": "Daily forecast days",
           "hourly_hours": "Hourly forecast hours",
           "scan_interval": "Update interval (minutes)"
         }
-      }
-    }
-  },
-  "entity": {
-    "weather": {
-      "weather": {
-        "name": "Weather"
-      }
-    },
-    "binary_sensor": {
-      "daylight": {
-        "name": "Daylight"
-      },
-      "api_problem": {
-        "name": "API problem"
-      }
-    },
-    "sensor": {
-      "temperature_2m": {
-        "name": "Temperature 2 m"
-      },
-      "relative_humidity_2m": {
-        "name": "Relative Humidity 2 m"
-      },
-      "dew_point_2m": {
-        "name": "Dew Point 2 m"
-      },
-      "apparent_temperature": {
-        "name": "Apparent Temperature"
-      },
-      "precipitation_probability": {
-        "name": "Precipitation Probability"
-      },
-      "precipitation": {
-        "name": "Precipitation"
-      },
-      "rain": {
-        "name": "Rain"
-      },
-      "showers": {
-        "name": "Showers"
-      },
-      "snowfall": {
-        "name": "Snowfall"
-      },
-      "pressure_msl": {
-        "name": "Pressure Msl"
-      },
-      "surface_pressure": {
-        "name": "Surface Pressure"
-      },
-      "cloud_cover": {
-        "name": "Cloud Cover"
-      },
-      "cloud_cover_low": {
-        "name": "Cloud Cover Low"
-      },
-      "cloud_cover_mid": {
-        "name": "Cloud Cover Mid"
-      },
-      "cloud_cover_high": {
-        "name": "Cloud Cover High"
-      },
-      "visibility": {
-        "name": "Visibility"
-      },
-      "wind_speed_10m": {
-        "name": "Wind Speed 10 m"
-      },
-      "wind_speed_80m": {
-        "name": "Wind Speed 80 m"
-      },
-      "wind_speed_120m": {
-        "name": "Wind Speed 120 m"
-      },
-      "wind_speed_180m": {
-        "name": "Wind Speed 180 m"
-      },
-      "wind_direction_10m": {
-        "name": "Wind Direction 10 m"
-      },
-      "wind_direction_80m": {
-        "name": "Wind Direction 80 m"
-      },
-      "wind_direction_120m": {
-        "name": "Wind Direction 120 m"
-      },
-      "wind_direction_180m": {
-        "name": "Wind Direction 180 m"
-      },
-      "wind_gusts_10m": {
-        "name": "Wind Gusts 10 m"
-      },
-      "temperature_80m": {
-        "name": "Temperature 80 m"
-      },
-      "temperature_120m": {
-        "name": "Temperature 120 m"
-      },
-      "temperature_180m": {
-        "name": "Temperature 180 m"
-      },
-      "uv_index": {
-        "name": "Uv Index"
-      },
-      "uv_index_clear_sky": {
-        "name": "Uv Index Clear Sky"
-      },
-      "sunshine_duration": {
-        "name": "Sunshine Duration"
-      },
-      "shortwave_radiation": {
-        "name": "Shortwave Radiation"
-      },
-      "direct_radiation": {
-        "name": "Direct Radiation"
-      },
-      "diffuse_radiation": {
-        "name": "Diffuse Radiation"
-      },
-      "direct_normal_irradiance": {
-        "name": "Direct Normal Irradiance"
-      },
-      "global_tilted_irradiance": {
-        "name": "Global Tilted Irradiance"
-      },
-      "terrestrial_radiation": {
-        "name": "Terrestrial Radiation"
-      },
-      "cape": {
-        "name": "Cape"
-      },
-      "lifted_index": {
-        "name": "Lifted Index"
-      },
-      "convective_inhibition": {
-        "name": "Convective Inhibition"
-      },
-      "boundary_layer_height": {
-        "name": "Boundary Layer Height"
-      },
-      "total_column_integrated_water_vapour": {
-        "name": "Total Column Integrated Water Vapour"
-      },
-      "wet_bulb_temperature_2m": {
-        "name": "Wet Bulb Temperature 2 m"
-      },
-      "freezing_level_height": {
-        "name": "Freezing Level Height"
-      },
-      "snow_depth": {
-        "name": "Snow Depth"
-      },
-      "api_response_time": {
-        "name": "Api Response Time"
-      },
-      "weather_model": {
-        "name": "Weather Model"
-      },
-      "last_success": {
-        "name": "Last Success"
       }
     }
   }
