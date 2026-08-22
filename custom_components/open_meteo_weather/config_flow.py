@@ -8,7 +8,7 @@ def fields(values,hass,with_name):
  if with_name:d={vol.Required(CONF_NAME,default="Open-Meteo Weather"):str,**d}
  return vol.Schema(d)
 class Flow(config_entries.ConfigFlow,domain=DOMAIN):
- VERSION=1
+ VERSION=2
  async def async_step_user(self,user_input=None):
   if user_input:
    title=user_input.pop(CONF_NAME); await self.async_set_unique_id(f"{user_input['latitude']:.4f},{user_input['longitude']:.4f}"); self._abort_if_unique_id_configured(); return self.async_create_entry(title=title,data=user_input)
