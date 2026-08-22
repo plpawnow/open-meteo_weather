@@ -10,7 +10,7 @@ class Daylight(Entity,BinarySensorEntity):
  @property
  def is_on(self):return self.coordinator.data.get("current",{}).get("is_day")==1
 class Problem(Entity,BinarySensorEntity):
- _attr_name="API Problem";_attr_device_class=BinarySensorDeviceClass.PROBLEM;_attr_entity_category=EntityCategory.DIAGNOSTIC
+ _attr_name="API Problem";_attr_icon="mdi:api";_attr_device_class=BinarySensorDeviceClass.PROBLEM;_attr_entity_category=EntityCategory.DIAGNOSTIC
  def __init__(self,c,e):super().__init__(c,e);self._attr_unique_id=f"{e.entry_id}_api_problem"
  @property
  def is_on(self):return self.coordinator.using_stale_data or not self.coordinator.last_update_success
