@@ -176,26 +176,6 @@ Location coordinates are automatically redacted before diagnostics are exported.
 
 ---
 
-## Excluded Data
-
-This integration focuses exclusively on weather information.
-
-The following datasets are intentionally excluded:
-
-- Air Quality Index (AQI)
-- European Air Quality Index (EAQI)
-- Air Pollution Measurements
-- Pollen Forecasts
-- Soil Temperature
-- Soil Moisture
-- Vapour Pressure Deficit (VPD)
-- Evapotranspiration (ET)
-- Reference Evapotranspiration (ET₀)
-
-These are better suited for dedicated integrations.
-
----
-
 ## Configuration
 
 ### Initial Setup
