@@ -9,7 +9,7 @@
           "latitude": "Latitude",
           "longitude": "Longitude",
           "model": "Weather model",
-          "advanced_groups": "Optional weather sensor groups",
+          "advanced_groups": "Optional sensor groups",
           "forecast_days": "Daily forecast days",
           "hourly_hours": "Hourly forecast hours",
           "scan_interval": "Update interval (minutes)"
@@ -25,7 +25,7 @@
           "latitude": "Latitude",
           "longitude": "Longitude",
           "model": "Weather model",
-          "advanced_groups": "Optional weather sensor groups",
+          "advanced_groups": "Optional sensor groups",
           "forecast_days": "Daily forecast days",
           "hourly_hours": "Hourly forecast hours",
           "scan_interval": "Update interval (minutes)"

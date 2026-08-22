@@ -4,4 +4,4 @@ from .const import DOMAIN
 class Entity(CoordinatorEntity):
  _attr_has_entity_name=True
  def __init__(self,c,e):
-  super().__init__(c); self.entry=e; self._attr_device_info=DeviceInfo(identifiers={(DOMAIN,e.entry_id)},name=e.title,manufacturer="Open-Meteo",model="Weather Forecast API",configuration_url="https://open-meteo.com/en/docs")
+  super().__init__(c);self.entry=e;self._attr_device_info=DeviceInfo(identifiers={(DOMAIN,e.entry_id)},name=e.title,manufacturer="Open-Meteo",model="Weather Forecast API",configuration_url="https://open-meteo.com/en/docs")

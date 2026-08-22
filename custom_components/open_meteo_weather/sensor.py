@@ -1,43 +1,59 @@
-from dataclasses import dataclass
-from datetime import datetime
-from homeassistant.components.sensor import SensorEntity,SensorEntityDescription,SensorDeviceClass,SensorStateClass
-from homeassistant.const import EntityCategory
-from .const import *
+from homeassistant.components.sensor import SensorEntity,SensorDeviceClass,SensorStateClass
+from .const import DOMAIN,CONF_ADVANCED_GROUPS
 from .entity import Entity
-@dataclass(frozen=True,kw_only=True)
-class D(SensorEntityDescription): convert:str|None=None
-META={
-"temperature_2m":("Temperature","°C",SensorDeviceClass.TEMPERATURE),"relative_humidity_2m":("Relative Humidity","%",SensorDeviceClass.HUMIDITY),"dew_point_2m":("Dew Point","°C",SensorDeviceClass.TEMPERATURE),"apparent_temperature":("Apparent Temperature","°C",SensorDeviceClass.TEMPERATURE),"precipitation_probability":("Precipitation Probability","%",None),"precipitation":("Precipitation","mm",SensorDeviceClass.PRECIPITATION),"rain":("Rain","mm",SensorDeviceClass.PRECIPITATION),"showers":("Showers","mm",SensorDeviceClass.PRECIPITATION),"snowfall":("Snowfall","cm",None),"pressure_msl":("Sea Level Pressure","hPa",SensorDeviceClass.ATMOSPHERIC_PRESSURE),"surface_pressure":("Surface Pressure","hPa",SensorDeviceClass.ATMOSPHERIC_PRESSURE),"cloud_cover":("Cloud Cover","%",None),"cloud_cover_low":("Low Cloud Cover","%",None),"cloud_cover_mid":("Mid Cloud Cover","%",None),"cloud_cover_high":("High Cloud Cover","%",None),"visibility":("Visibility","km",None),"wind_speed_10m":("Wind Speed at 10 m","km/h",SensorDeviceClass.WIND_SPEED),"wind_speed_80m":("Wind Speed at 80 m","km/h",SensorDeviceClass.WIND_SPEED),"wind_speed_120m":("Wind Speed at 120 m","km/h",SensorDeviceClass.WIND_SPEED),"wind_speed_180m":("Wind Speed at 180 m","km/h",SensorDeviceClass.WIND_SPEED),"wind_direction_10m":("Wind Direction at 10 m","°",None),"wind_direction_80m":("Wind Direction at 80 m","°",None),"wind_direction_120m":("Wind Direction at 120 m","°",None),"wind_direction_180m":("Wind Direction at 180 m","°",None),"wind_gusts_10m":("Wind Gusts","km/h",SensorDeviceClass.WIND_SPEED),"temperature_80m":("Temperature at 80 m","°C",SensorDeviceClass.TEMPERATURE),"temperature_120m":("Temperature at 120 m","°C",SensorDeviceClass.TEMPERATURE),"temperature_180m":("Temperature at 180 m","°C",SensorDeviceClass.TEMPERATURE),"uv_index":("UV Index",None,None),"uv_index_clear_sky":("Clear Sky UV Index",None,None),"sunshine_duration":("Sunshine Duration","s",SensorDeviceClass.DURATION),"shortwave_radiation":("Shortwave Radiation","W/m²",SensorDeviceClass.IRRADIANCE),"direct_radiation":("Direct Radiation","W/m²",SensorDeviceClass.IRRADIANCE),"diffuse_radiation":("Diffuse Radiation","W/m²",SensorDeviceClass.IRRADIANCE),"direct_normal_irradiance":("Direct Normal Irradiance","W/m²",SensorDeviceClass.IRRADIANCE),"global_tilted_irradiance":("Global Tilted Irradiance","W/m²",SensorDeviceClass.IRRADIANCE),"terrestrial_radiation":("Terrestrial Radiation","W/m²",SensorDeviceClass.IRRADIANCE),"cape":("CAPE","J/kg",None),"lifted_index":("Lifted Index",None,None),"convective_inhibition":("Convective Inhibition","J/kg",None),"boundary_layer_height":("Boundary Layer Height","m",SensorDeviceClass.DISTANCE),"total_column_integrated_water_vapour":("Total Column Water Vapour","kg/m²",None),"wet_bulb_temperature_2m":("Wet Bulb Temperature","°C",SensorDeviceClass.TEMPERATURE),"freezing_level_height":("Freezing Level Height","m",SensorDeviceClass.DISTANCE),"snow_depth":("Snow Depth","m",SensorDeviceClass.DISTANCE)}
-ICONS={
-"temperature_2m":"mdi:thermometer","relative_humidity_2m":"mdi:water-percent","dew_point_2m":"mdi:thermometer-water","apparent_temperature":"mdi:thermometer-lines","precipitation_probability":"mdi:weather-rainy","precipitation":"mdi:weather-pouring","rain":"mdi:weather-rainy","showers":"mdi:weather-partly-rainy","snowfall":"mdi:weather-snowy","pressure_msl":"mdi:gauge","surface_pressure":"mdi:gauge-low","cloud_cover":"mdi:weather-cloudy","cloud_cover_low":"mdi:weather-cloudy-arrow-right","cloud_cover_mid":"mdi:weather-cloudy","cloud_cover_high":"mdi:weather-cloudy-alert","visibility":"mdi:eye-outline","wind_speed_10m":"mdi:weather-windy","wind_speed_80m":"mdi:weather-windy","wind_speed_120m":"mdi:weather-windy","wind_speed_180m":"mdi:weather-windy","wind_direction_10m":"mdi:compass-outline","wind_direction_80m":"mdi:compass-outline","wind_direction_120m":"mdi:compass-outline","wind_direction_180m":"mdi:compass-outline","wind_gusts_10m":"mdi:weather-windy-variant","temperature_80m":"mdi:thermometer-chevron-up","temperature_120m":"mdi:thermometer-chevron-up","temperature_180m":"mdi:thermometer-chevron-up","uv_index":"mdi:weather-sunny-alert","uv_index_clear_sky":"mdi:white-balance-sunny","sunshine_duration":"mdi:weather-sunny-clock","shortwave_radiation":"mdi:weather-sunny","direct_radiation":"mdi:sun-wireless","diffuse_radiation":"mdi:weather-partly-cloudy","direct_normal_irradiance":"mdi:solar-power","global_tilted_irradiance":"mdi:solar-panel","terrestrial_radiation":"mdi:earth","cape":"mdi:weather-lightning","lifted_index":"mdi:chart-bell-curve","convective_inhibition":"mdi:weather-lightning-rainy","boundary_layer_height":"mdi:image-filter-hdr","total_column_integrated_water_vapour":"mdi:water-percent","wet_bulb_temperature_2m":"mdi:thermometer-water","freezing_level_height":"mdi:snowflake-thermometer","snow_depth":"mdi:snowflake-alert"}
-def desc(k):
- n,u,dc=META[k];return D(key=k,name=n,native_unit_of_measurement=u,device_class=dc,state_class=SensorStateClass.MEASUREMENT,icon=ICONS.get(k),convert="m_to_km" if k=="visibility" else None)
+CODES={0:("Clear sky","sunny"),1:("Mainly clear","sunny"),2:("Partly cloudy","partlycloudy"),3:("Overcast","cloudy"),45:("Fog","fog"),48:("Depositing rime fog","fog"),51:("Light drizzle","rainy"),53:("Moderate drizzle","rainy"),55:("Dense drizzle","pouring"),56:("Light freezing drizzle","rainy"),57:("Dense freezing drizzle","pouring"),61:("Slight rain","rainy"),63:("Moderate rain","rainy"),65:("Heavy rain","pouring"),66:("Light freezing rain","rainy"),67:("Heavy freezing rain","pouring"),71:("Slight snowfall","snowy"),73:("Moderate snowfall","snowy"),75:("Heavy snowfall","snowy-heavy"),77:("Snow grains","snowy"),80:("Slight rain showers","rainy"),81:("Moderate rain showers","rainy"),82:("Violent rain showers","pouring"),85:("Slight snow showers","snowy"),86:("Heavy snow showers","snowy-heavy"),95:("Thunderstorm","lightning-rainy"),96:("Thunderstorm with slight hail","lightning-rainy"),99:("Thunderstorm with heavy hail","lightning-rainy")}
+CORE=[("temperature_2m","Temperature","°C","mdi:thermometer",SensorDeviceClass.TEMPERATURE,()),("apparent_temperature","Apparent Temperature","°C","mdi:thermometer-lines",SensorDeviceClass.TEMPERATURE,()),("dew_point_2m","Dew Point","°C","mdi:thermometer-water",SensorDeviceClass.TEMPERATURE,()),("relative_humidity_2m","Relative Humidity","%","mdi:water-percent",SensorDeviceClass.HUMIDITY,()),("precipitation","Precipitation","mm","mdi:weather-pouring",SensorDeviceClass.PRECIPITATION,("rain","showers","snowfall")),("precipitation_probability","Precipitation Probability","%","mdi:weather-rainy",None,()),("pressure_msl","Sea Level Pressure","hPa","mdi:gauge",SensorDeviceClass.ATMOSPHERIC_PRESSURE,("surface_pressure",)),("cloud_cover","Cloud Cover","%","mdi:weather-cloudy",None,("cloud_cover_low","cloud_cover_mid","cloud_cover_high")),("visibility","Visibility","km","mdi:eye-outline",None,()),("wind_speed_10m","Wind","km/h","mdi:weather-windy",SensorDeviceClass.WIND_SPEED,("wind_direction_10m","wind_gusts_10m","wind_speed_80m","wind_direction_80m","wind_speed_120m","wind_direction_120m","wind_speed_180m","wind_direction_180m")),("uv_index","UV Index",None,"mdi:weather-sunny-alert",None,("uv_index_clear_sky",)),("sunshine_duration","Sunshine Duration","s","mdi:white-balance-sunny",SensorDeviceClass.DURATION,()),("shortwave_radiation","Solar Radiation","W/m²","mdi:solar-power",SensorDeviceClass.IRRADIANCE,("direct_radiation","diffuse_radiation","direct_normal_irradiance","global_tilted_irradiance","terrestrial_radiation"))]
 async def async_setup_entry(hass,entry,add):
- c=hass.data[DOMAIN][entry.entry_id]; groups=entry.options.get(CONF_ADVANCED_GROUPS,entry.data.get(CONF_ADVANCED_GROUPS,[])); keys=[k for k in HOURLY if k not in ("weather_code","is_day")]+[v for g in groups for v in GROUPS.get(g,())]
- sensors=[Value(c,entry,desc(k)) for k in dict.fromkeys(keys)]
- sensors += [Diagnostic(c,entry,"api_response_time","API Response Time","ms",icon="mdi:speedometer"),Diagnostic(c,entry,"weather_model","Weather Model",icon="mdi:cloud-search"),Diagnostic(c,entry,"last_success","Last Successful Update",device_class=SensorDeviceClass.TIMESTAMP,icon="mdi:clock-check-outline")]
- sensors += [Daily(c,entry,"today_high","Today's High",0,"temperature_2m_max","°C",SensorDeviceClass.TEMPERATURE),Daily(c,entry,"today_low","Today's Low",0,"temperature_2m_min","°C",SensorDeviceClass.TEMPERATURE),Daily(c,entry,"tomorrow_high","Tomorrow's High",1,"temperature_2m_max","°C",SensorDeviceClass.TEMPERATURE),Daily(c,entry,"tomorrow_low","Tomorrow's Low",1,"temperature_2m_min","°C",SensorDeviceClass.TEMPERATURE),Daily(c,entry,"rain_chance_today","Rain Chance Today",0,"precipitation_probability_max","%"),Daily(c,entry,"rain_chance_tomorrow","Rain Chance Tomorrow",1,"precipitation_probability_max","%")]
- add(sensors)
-class Value(Entity,SensorEntity):
- def __init__(self,c,e,d):super().__init__(c,e);self.entity_description=d;self._attr_unique_id=f"{e.entry_id}_{d.key}"
+ c=hass.data[DOMAIN][entry.entry_id];groups=entry.options.get(CONF_ADVANCED_GROUPS,entry.data.get(CONF_ADVANCED_GROUPS,[]));entities=[Grouped(c,entry,*d) for d in CORE]+[WeatherCode(c,entry)]
+ if "comfort" in groups:entities.append(Simple(c,entry,"wet_bulb_temperature_2m","Wet Bulb Temperature","°C","mdi:thermometer-water",SensorDeviceClass.TEMPERATURE))
+ if "severe" in groups:entities.append(Instability(c,entry))
+ if "atmospheric" in groups:entities.append(Atmospheric(c,entry))
+ if "aviation" in groups:entities.append(Simple(c,entry,"freezing_level_height","Freezing Level Height","m","mdi:snowflake-thermometer",SensorDeviceClass.DISTANCE))
+ if "snow" in groups:entities.append(Simple(c,entry,"snow_depth","Snow Depth","m","mdi:snowflake-alert",SensorDeviceClass.DISTANCE))
+ if "daily_summary" in groups:entities += [Daily(c,entry,0,"today","Today"),Daily(c,entry,1,"tomorrow","Tomorrow")]
+ add(entities)
+class Grouped(Entity,SensorEntity):
+ def __init__(self,c,e,key,name,unit,icon,dc,attrs):super().__init__(c,e);self.key=key;self.attrs=attrs;self._attr_name=name;self._attr_unique_id=f"{e.entry_id}_{key}";self._attr_native_unit_of_measurement=unit;self._attr_icon=icon;self._attr_device_class=dc;self._attr_state_class=SensorStateClass.MEASUREMENT
  @property
  def native_value(self):
-  v=self.coordinator.value(self.entity_description.key)
-  return v/1000 if v is not None and self.entity_description.convert=="m_to_km" else v
+  v=self.coordinator.value(self.key);return round(v/1000,1) if self.key=="visibility" and v is not None else v
  @property
  def available(self):return super().available and self.native_value is not None
-class Diagnostic(Entity,SensorEntity):
- _attr_entity_category=EntityCategory.DIAGNOSTIC
- def __init__(self,c,e,key,name,unit=None,device_class=None,icon=None):super().__init__(c,e);self.key=key;self._attr_name=name;self._attr_unique_id=f"{e.entry_id}_{key}";self._attr_native_unit_of_measurement=unit;self._attr_device_class=device_class;self._attr_icon=icon;self._attr_state_class=SensorStateClass.MEASUREMENT if key=="api_response_time" else None
  @property
- def native_value(self):
-  if self.key=="api_response_time":return self.coordinator.response_time_ms
-  if self.key=="weather_model":return MODELS.get(self.entry.options.get(CONF_MODEL,self.entry.data.get(CONF_MODEL,"auto")),"Automatic / Best Match")
-  value=self.coordinator.last_success;return datetime.fromisoformat(value) if value else None
+ def extra_state_attributes(self):return {k:self.coordinator.value(k) for k in self.attrs if self.coordinator.value(k) is not None}
+class WeatherCode(Entity,SensorEntity):
+ _attr_name="Weather Code";_attr_icon="mdi:weather-partly-cloudy"
+ def __init__(self,c,e):super().__init__(c,e);self._attr_unique_id=f"{e.entry_id}_weather_code"
+ @property
+ def native_value(self):return self.coordinator.value("weather_code")
+ @property
+ def available(self):return super().available and self.native_value is not None
+ @property
+ def extra_state_attributes(self):
+  description,condition=CODES.get(self.native_value,("Unknown weather code","exceptional"));day=self.coordinator.value("is_day")==1
+  if self.native_value in (0,1) and not day:condition="clear-night"
+  return {"description":description,"is_day":day}
+class Simple(Entity,SensorEntity):
+ def __init__(self,c,e,key,name,unit,icon,dc=None):super().__init__(c,e);self.key=key;self._attr_name=name;self._attr_unique_id=f"{e.entry_id}_{key}";self._attr_native_unit_of_measurement=unit;self._attr_icon=icon;self._attr_device_class=dc;self._attr_state_class=SensorStateClass.MEASUREMENT
+ @property
+ def native_value(self):return self.coordinator.value(self.key)
+ @property
+ def available(self):return super().available and self.native_value is not None
+class Instability(Simple):
+ def __init__(self,c,e):super().__init__(c,e,"cape","Atmospheric Instability","J/kg","mdi:weather-lightning") ;self._attr_unique_id=f"{e.entry_id}_atmospheric_instability"
+ @property
+ def extra_state_attributes(self):return {"cape_jkg":self.coordinator.value("cape"),"lifted_index":self.coordinator.value("lifted_index"),"convective_inhibition_jkg":self.coordinator.value("convective_inhibition")}
+class Atmospheric(Simple):
+ def __init__(self,c,e):super().__init__(c,e,"boundary_layer_height","Boundary Layer Height","m","mdi:image-filter-hdr",SensorDeviceClass.DISTANCE)
+ @property
+ def extra_state_attributes(self):return {"total_column_water_vapour_kgm2":self.coordinator.value("total_column_integrated_water_vapour")}
 class Daily(Entity,SensorEntity):
- def __init__(self,c,e,key,name,index,source,unit,dc=None):super().__init__(c,e);self.index=index;self.source=source;self._attr_name=name;self._attr_unique_id=f"{e.entry_id}_{key}";self._attr_native_unit_of_measurement=unit;self._attr_device_class=dc;self._attr_icon={"today_high":"mdi:thermometer-high","today_low":"mdi:thermometer-low","tomorrow_high":"mdi:thermometer-high","tomorrow_low":"mdi:thermometer-low","rain_chance_today":"mdi:weather-rainy","rain_chance_tomorrow":"mdi:weather-rainy"}.get(key);self._attr_state_class=SensorStateClass.MEASUREMENT
+ _attr_icon="mdi:calendar-today"
+ def __init__(self,c,e,i,key,name):super().__init__(c,e);self.i=i;self._attr_name=name;self._attr_unique_id=f"{e.entry_id}_{key}"
+ def item(self,key):
+  v=self.coordinator.data.get("daily",{}).get(key,[]);return v[self.i] if self.i<len(v) else None
  @property
- def native_value(self):
-  vals=self.coordinator.data.get("daily",{}).get(self.source,[]);return vals[self.index] if self.index<len(vals) else None
+ def native_value(self):return CODES.get(self.item("weather_code"),("Unknown","exceptional"))[1] if self.item("weather_code") is not None else None
  @property
- def available(self):return super().available and self.native_value is not None
+ def extra_state_attributes(self):
+  code=self.item("weather_code");return {"weather_code":code,"description":CODES.get(code,("Unknown weather code","exceptional"))[0],"high_temperature_c":self.item("temperature_2m_max"),"low_temperature_c":self.item("temperature_2m_min"),"precipitation_probability_percent":self.item("precipitation_probability_max")}

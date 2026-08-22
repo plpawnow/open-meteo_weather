@@ -1,16 +1,8 @@
-DOMAIN="open_meteo_weather"
-API_URL="https://api.open-meteo.com/v1/forecast"
-ATTRIBUTION="Weather data by Open-Meteo.com"
-DEFAULT_SCAN_INTERVAL=15
-DEFAULT_FORECAST_DAYS=7
-DEFAULT_HOURLY_HOURS=168
-CONF_ADVANCED_GROUPS="advanced_groups"
-CONF_FORECAST_DAYS="forecast_days"
-CONF_HOURLY_HOURS="hourly_hours"
-CONF_SCAN_INTERVAL="scan_interval"
-CONF_MODEL="model"
-MODELS={"auto":"Automatic / Best Match","best_match":"Automatic / Best Match","metno_seamless":"MET Norway Seamless","icon_seamless":"DWD ICON Seamless","ecmwf_ifs025":"ECMWF IFS","gfs_seamless":"NOAA GFS Seamless"}
-GROUPS={"severe":("cape","lifted_index","convective_inhibition"),"atmospheric":("boundary_layer_height","total_column_integrated_water_vapour"),"comfort":("wet_bulb_temperature_2m",),"aviation":("freezing_level_height",),"snow":("snow_depth",)}
+DOMAIN="open_meteo_weather"; API_URL="https://api.open-meteo.com/v1/forecast"; ATTRIBUTION="Weather data by Open-Meteo.com"
+DEFAULT_SCAN_INTERVAL=15; DEFAULT_FORECAST_DAYS=7; DEFAULT_HOURLY_HOURS=168
+CONF_ADVANCED_GROUPS="advanced_groups"; CONF_FORECAST_DAYS="forecast_days"; CONF_HOURLY_HOURS="hourly_hours"; CONF_SCAN_INTERVAL="scan_interval"; CONF_MODEL="model"
+MODELS={"auto":"Automatic / Best Match","metno_seamless":"MET Norway Seamless","icon_seamless":"DWD ICON Seamless","ecmwf_ifs025":"ECMWF IFS","gfs_seamless":"NOAA GFS Seamless"}
+GROUPS={"severe":("cape","lifted_index","convective_inhibition"),"atmospheric":("boundary_layer_height","total_column_integrated_water_vapour"),"comfort":("wet_bulb_temperature_2m",),"aviation":("freezing_level_height",),"snow":("snow_depth",),"daily_summary":()}
 CURRENT=("temperature_2m","relative_humidity_2m","apparent_temperature","precipitation","rain","showers","snowfall","weather_code","cloud_cover","pressure_msl","surface_pressure","wind_speed_10m","wind_direction_10m","wind_gusts_10m","is_day")
-HOURLY=("temperature_2m","relative_humidity_2m","dew_point_2m","apparent_temperature","precipitation_probability","precipitation","rain","showers","snowfall","weather_code","pressure_msl","surface_pressure","cloud_cover","cloud_cover_low","cloud_cover_mid","cloud_cover_high","visibility","wind_speed_10m","wind_speed_80m","wind_speed_120m","wind_speed_180m","wind_direction_10m","wind_direction_80m","wind_direction_120m","wind_direction_180m","wind_gusts_10m","temperature_80m","temperature_120m","temperature_180m","uv_index","uv_index_clear_sky","is_day","sunshine_duration","shortwave_radiation","direct_radiation","diffuse_radiation","direct_normal_irradiance","global_tilted_irradiance","terrestrial_radiation")
+HOURLY=("temperature_2m","relative_humidity_2m","dew_point_2m","apparent_temperature","precipitation_probability","precipitation","rain","showers","snowfall","weather_code","pressure_msl","surface_pressure","cloud_cover","cloud_cover_low","cloud_cover_mid","cloud_cover_high","visibility","wind_speed_10m","wind_speed_80m","wind_speed_120m","wind_speed_180m","wind_direction_10m","wind_direction_80m","wind_direction_120m","wind_direction_180m","wind_gusts_10m","uv_index","uv_index_clear_sky","is_day","sunshine_duration","shortwave_radiation","direct_radiation","diffuse_radiation","direct_normal_irradiance","global_tilted_irradiance","terrestrial_radiation")
 DAILY=("weather_code","temperature_2m_max","temperature_2m_min","apparent_temperature_max","apparent_temperature_min","sunrise","sunset","daylight_duration","sunshine_duration","rain_sum","showers_sum","snowfall_sum","precipitation_sum","precipitation_hours","precipitation_probability_max","wind_speed_10m_max","wind_gusts_10m_max","wind_direction_10m_dominant","shortwave_radiation_sum","uv_index_max","uv_index_clear_sky_max")
